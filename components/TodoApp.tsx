@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import BrandLogo from "./BrandLogo";
 import GlassSelect from "./GlassSelect";
 import KanbanBoard from "./KanbanBoard";
@@ -176,16 +183,27 @@ export default function TodoApp() {
     message: string;
     action?: React.ReactNode;
   } | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  function showToast(message: string, action?: React.ReactNode) {
+  const showToast = useCallback((message: string, action?: React.ReactNode) => {
     const id = Date.now();
     setToast({ id, message, action });
-    setTimeout(() => setToast((t) => (t && t.id === id ? null : t)), 5000);
-  }
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(
+      () => setToast((t) => (t && t.id === id ? null : t)),
+      5000
+    );
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     return subscribeStorageError((message) => showToast(message));
-  }, []);
+  }, [showToast]);
 
   useEffect(() => {
     if (isSearchOpen) {
@@ -237,35 +255,35 @@ export default function TodoApp() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isModalOpen, isSearchOpen, editingTodo, confirmDelete]);
 
-  function setTodoStatus(id: string, status: Status) {
+  const setTodoStatus = useCallback((id: string, status: Status) => {
     updateTodos((prev) => setStatusInPlace(prev, id, status));
-  }
+  }, []);
 
-  function moveTodo(id: string, status: Status, beforeId?: string) {
+  const moveTodo = useCallback((id: string, status: Status, beforeId?: string) => {
     updateTodos((prev) => moveTodoInList(prev, id, status, beforeId));
-  }
+  }, []);
 
-  function reorderTodo(activeId: string, overId: string) {
+  const reorderTodo = useCallback((activeId: string, overId: string) => {
     updateTodos((prev) => reorderTodoInList(prev, activeId, overId));
-  }
+  }, []);
 
-  function toggleDone(id: string) {
+  const toggleDone = useCallback((id: string) => {
     updateTodos((prev) => toggleDoneInList(prev, id));
-  }
+  }, []);
 
-  function addSubtask(todoId: string, text: string) {
+  const addSubtask = useCallback((todoId: string, text: string) => {
     updateTodos((prev) => addSubtaskToList(prev, todoId, text));
-  }
+  }, []);
 
-  function toggleSubtask(todoId: string, subtaskId: string) {
+  const toggleSubtask = useCallback((todoId: string, subtaskId: string) => {
     updateTodos((prev) => toggleSubtaskInList(prev, todoId, subtaskId));
-  }
+  }, []);
 
-  function deleteSubtask(todoId: string, subtaskId: string) {
+  const deleteSubtask = useCallback((todoId: string, subtaskId: string) => {
     updateTodos((prev) => deleteSubtaskFromList(prev, todoId, subtaskId));
-  }
+  }, []);
 
-  function quickAddTodo(status: Status, text: string) {
+  const quickAddTodo = useCallback((status: Status, text: string) => {
     updateTodos((prev) =>
       addTodoToColumnEnd(prev, {
         id: generateId(),
@@ -274,39 +292,48 @@ export default function TodoApp() {
         createdAt: Date.now(),
       })
     );
-  }
+  }, []);
 
-  function undoRestore(snapshot: Todo[]) {
+  const undoRestore = useCallback((snapshot: Todo[]) => {
     updateTodos(() => snapshot);
-  }
+  }, []);
 
-  function requestDeleteTodo(id: string) {
-    const todo = todos.find((t) => t.id === id);
-    if (!todo) return;
-    setConfirmDelete({
-      message: `"${todo.text}" akan dihapus permanen.`,
-      confirm: () => {
-        const snapshot = todos;
-        updateTodos((prev) => deleteTodoFromList(prev, id));
-        setConfirmDelete(null);
-        showToast("Tugas dihapus", renderUndo(snapshot));
-      },
-    });
-  }
-
-  function renderUndo(snapshot: Todo[]) {
-    return (
+  const renderUndo = useCallback(
+    (snapshot: Todo[]) => (
       <button
         onClick={() => {
           undoRestore(snapshot);
           setToast(null);
         }}
-        className="shrink-0 rounded-full bg-sky-500/20 px-2.5 py-1 text-xs font-semibold text-sky-700 transition hover:bg-sky-500/30 dark:bg-sky-400/25 dark:text-white dark:hover:bg-sky-400/35"
+        className="shrink-0 rounded-full bg-sky-500/20 px-2.5 py-1 text-xs font-semibold text-sky-700 transition-colors hover:bg-sky-500/30 dark:bg-sky-400/25 dark:text-white dark:hover:bg-sky-400/35"
       >
         Urungkan
       </button>
-    );
-  }
+    ),
+    [undoRestore]
+  );
+
+  const requestDeleteTodo = useCallback(
+    (id: string) => {
+      const current = getTodos();
+      const todo = current.find((t) => t.id === id);
+      if (!todo) return;
+      setConfirmDelete({
+        message: `"${todo.text}" akan dihapus permanen.`,
+        confirm: () => {
+          const snapshot = getTodos();
+          updateTodos((prev) => deleteTodoFromList(prev, id));
+          setConfirmDelete(null);
+          showToast("Tugas dihapus", renderUndo(snapshot));
+        },
+      });
+    },
+    [renderUndo, showToast]
+  );
+
+  const toggleExpand = useCallback((id: string) => {
+    setExpandedId((cur) => (cur === id ? null : id));
+  }, []);
 
   function requestClearDone() {
     setConfirmDelete({
@@ -349,22 +376,53 @@ export default function TodoApp() {
     reader.readAsText(file);
   }
 
-  const searchMatches = todos.filter((t) => matchesQuery(t, search));
-  const visible = searchMatches.filter(
-    (t) => view === "kanban" || statusFilter === "all" || t.status === statusFilter
+  const searchMatches = useMemo(
+    () => (search.trim() ? todos.filter((t) => matchesQuery(t, search)) : todos),
+    [todos, search]
   );
+
   // Urutan manual hasil drag di kanban harus dipertahankan;
   // sorting hanya berlaku untuk view tabel, list, dan checklist.
-  const filtered = view === "kanban" ? visible : sortTodos(visible, sortKey);
-  const doneCount = todos.filter((t) => t.status === "done").length;
-  const doingCount = todos.filter((t) => t.status === "doing").length;
-  const activeCount = todos.length - doneCount;
-  const overdueCount = todos.filter((t) => isOverdue(t)).length;
-  const highPriorityCount = todos.filter(
-    (t) => t.status !== "done" && t.priority === "high"
-  ).length;
-  const completionPercent =
-    todos.length > 0 ? Math.round((doneCount / todos.length) * 100) : 0;
+  const filtered = useMemo(() => {
+    if (view === "kanban") return searchMatches;
+    const byStatus =
+      statusFilter === "all"
+        ? searchMatches
+        : searchMatches.filter((t) => t.status === statusFilter);
+    return sortTodos(byStatus, sortKey);
+  }, [searchMatches, view, statusFilter, sortKey]);
+
+  const {
+    doneCount,
+    doingCount,
+    activeCount,
+    overdueCount,
+    highPriorityCount,
+    completionPercent,
+  } = useMemo(() => {
+    let done = 0;
+    let doing = 0;
+    let overdue = 0;
+    let high = 0;
+    for (const t of todos) {
+      if (t.status === "done") {
+        done++;
+      } else {
+        if (t.status === "doing") doing++;
+        if (t.priority === "high") high++;
+        if (isOverdue(t)) overdue++;
+      }
+    }
+    const total = todos.length;
+    return {
+      doneCount: done,
+      doingCount: doing,
+      activeCount: total - done,
+      overdueCount: overdue,
+      highPriorityCount: high,
+      completionPercent: total > 0 ? Math.round((done / total) * 100) : 0,
+    };
+  }, [todos]);
   const hasSearch = search.trim() !== "";
   const isFiltering = hasSearch || statusFilter !== "all";
   const showCommandBar = hasSearch || view !== "kanban";
@@ -594,8 +652,8 @@ export default function TodoApp() {
                       onClick={() => setStatusFilter(f.key)}
                       className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                         statusFilter === f.key
-                          ? "bg-white/90 text-slate-900 shadow-sm dark:bg-white/22 dark:text-white"
-                          : "text-slate-600 hover:bg-white/45 hover:text-slate-900 dark:text-white dark:hover:bg-white/14 dark:hover:text-white"
+                          ? "border border-white/80 bg-white/55 text-slate-900 shadow-[inset_0_1px_0_rgb(255_255_255/0.9)] dark:border-white/32 dark:bg-white/16 dark:text-white dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.4)]"
+                          : "border border-transparent text-slate-700 hover:bg-white/30 hover:text-slate-950 dark:text-white dark:hover:bg-white/10 dark:hover:text-white"
                       }`}
                     >
                       {f.label}
@@ -656,7 +714,7 @@ export default function TodoApp() {
                 onDelete={requestDeleteTodo}
                 onStatusChange={setTodoStatus}
                 expandedId={expandedId}
-                onExpand={(id) => setExpandedId((cur) => (cur === id ? null : id))}
+                onExpand={toggleExpand}
                 onSubtaskAdd={addSubtask}
                 onSubtaskToggle={toggleSubtask}
                 onSubtaskDelete={deleteSubtask}
@@ -923,8 +981,8 @@ export default function TodoApp() {
                 aria-current={active ? "page" : undefined}
                 className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium tracking-[-0.01em] transition sm:px-4 sm:text-[13px] ${
                   active
-                    ? "bg-white/90 text-slate-900 shadow-sm dark:bg-white/22 dark:text-white"
-                    : "text-slate-700 hover:bg-white/50 hover:text-slate-950 dark:text-white dark:hover:bg-white/14 dark:hover:text-white"
+                    ? "border border-white/85 bg-white/55 text-slate-900 shadow-[inset_0_1px_0_rgb(255_255_255/0.95),0_4px_12px_-4px_rgb(15_23_42/0.14)] dark:border-white/35 dark:bg-white/18 dark:text-white dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.45)]"
+                    : "border border-transparent text-slate-700 hover:bg-white/35 hover:text-slate-950 dark:text-white dark:hover:bg-white/12 dark:hover:text-white"
                 }`}
               >
                 {VIEW_ICONS[v.key]}

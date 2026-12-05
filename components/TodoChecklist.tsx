@@ -1,3 +1,4 @@
+import { memo } from "react";
 import GlassSelect, { type GlassSelectOption } from "./GlassSelect";
 import { StatusIcon } from "./StatusBadge";
 import { COLUMNS, type Status, type Todo } from "./todo-types";
@@ -10,7 +11,7 @@ const STATUS_OPTIONS: GlassSelectOption<Status>[] = COLUMNS.map((c) => ({
   icon: <StatusIcon status={c.key} className="h-3.5 w-3.5" />,
 }));
 
-export default function TodoChecklist({
+export default memo(function TodoChecklist({
   todos,
   onToggle,
   onEdit,
@@ -40,7 +41,7 @@ export default function TodoChecklist({
         return (
           <li
             key={todo.id}
-            className="item-in glass-card rounded-2xl px-4 py-3.5 transition duration-200 hover:-translate-y-0.5"
+            className="cv-auto item-in glass-card rounded-2xl px-4 py-3.5 transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5"
           >
             <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
               <input
@@ -119,4 +120,4 @@ export default function TodoChecklist({
       })}
     </ul>
   );
-}
+});

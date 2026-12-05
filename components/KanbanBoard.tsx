@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { memo, useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import {
   closestCorners,
@@ -42,7 +42,7 @@ const kanbanCollisionDetection: CollisionDetection = (args) => {
   return closestCorners(args);
 };
 
-function CardBody({
+const CardBody = memo(function CardBody({
   todo,
   onEdit,
   onDelete,
@@ -64,7 +64,7 @@ function CardBody({
   const hasSubtasks = (todo.subtasks?.length ?? 0) > 0;
 
   return (
-    <div className="item-in glass-card group rounded-2xl px-3.5 py-3 transition duration-200 hover:-translate-y-0.5">
+    <div className="item-in glass-card group rounded-2xl px-3.5 py-3 transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5">
       <div className="flex items-start gap-2">
         <p
           className={`flex-1 text-[14px] font-medium leading-[1.45] tracking-[-0.01em] select-none ${
@@ -145,9 +145,9 @@ function CardBody({
       )}
     </div>
   );
-}
+});
 
-function SortableCard({
+const SortableCard = memo(function SortableCard({
   todo,
   onEdit,
   onDelete,
@@ -191,7 +191,7 @@ function SortableCard({
       />
     </div>
   );
-}
+});
 
 function QuickAdd({ onAdd }: { onAdd: (text: string) => void }) {
   const [text, setText] = useState("");
@@ -213,7 +213,7 @@ function QuickAdd({ onAdd }: { onAdd: (text: string) => void }) {
       }}
       placeholder="+ Tambah tugas"
       aria-label="Tambah tugas di kolom ini"
-      className="mt-3 w-full shrink-0 rounded-xl border border-slate-900/10 bg-white/35 px-3 py-2 text-xs text-slate-800 outline-none transition placeholder:text-slate-500 focus:border-sky-500 focus:bg-white/75 focus:ring-2 focus:ring-sky-400/20 dark:border-white/12 dark:bg-white/6 dark:text-white dark:placeholder:text-slate-300/65 dark:focus:border-sky-400 dark:focus:bg-white/14"
+      className="mt-3 w-full shrink-0 rounded-xl border border-white/55 bg-white/22 px-3 py-2 text-xs text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-sky-500/80 focus:bg-white/50 focus:ring-2 focus:ring-sky-400/20 dark:border-white/18 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-slate-300/70 dark:focus:border-sky-400 dark:focus:bg-white/10"
     />
   );
 }
@@ -300,7 +300,7 @@ function Column({
   );
 }
 
-export default function KanbanBoard({
+export default memo(function KanbanBoard({
   todos,
   onEdit,
   onDelete,
@@ -328,6 +328,16 @@ export default function KanbanBoard({
     () => true,
     () => false
   );
+
+  const byStatus = useMemo(() => {
+    const grouped: Record<Status, Todo[]> = { todo: [], doing: [], done: [] };
+    for (const t of todos) grouped[t.status].push(t);
+    return grouped;
+  }, [todos]);
+
+  const handleExpand = useCallback((id: string) => {
+    setExpandedId((cur) => (cur === id ? null : id));
+  }, []);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -402,13 +412,11 @@ export default function KanbanBoard({
           <Column
             key={status}
             status={status}
-            todos={todos.filter((t) => t.status === status)}
+            todos={byStatus[status]}
             onEdit={onEdit}
             onDelete={onDelete}
             expandedId={expandedId}
-            onExpand={(id) =>
-              setExpandedId((cur) => (cur === id ? null : id))
-            }
+            onExpand={handleExpand}
             onQuickAdd={onQuickAdd}
             onSubtaskAdd={onSubtaskAdd}
             onSubtaskToggle={onSubtaskToggle}
@@ -419,4 +427,4 @@ export default function KanbanBoard({
       {isClient ? createPortal(overlay, document.body) : overlay}
     </DndContext>
   );
-}
+});

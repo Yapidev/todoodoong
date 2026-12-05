@@ -1,8 +1,9 @@
+import { memo } from "react";
 import StatusBadge from "./StatusBadge";
 import type { Todo } from "./todo-types";
 import TodoMeta from "./TodoMeta";
 
-export default function TodoListView({
+export default memo(function TodoListView({
   todos,
   onEdit,
   onDelete,
@@ -16,7 +17,7 @@ export default function TodoListView({
       {todos.map((todo) => (
         <li
           key={todo.id}
-          className="item-in glass-card flex items-center gap-3.5 rounded-2xl px-4 py-3.5 transition duration-200 hover:-translate-y-0.5"
+          className="cv-auto item-in glass-card flex items-center gap-3.5 rounded-2xl px-4 py-3.5 transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5"
         >
           <span
             onDoubleClick={() => onEdit(todo)}
@@ -51,4 +52,4 @@ export default function TodoListView({
       ))}
     </ul>
   );
-}
+});
