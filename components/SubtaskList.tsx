@@ -27,7 +27,7 @@ export default function SubtaskList({
   }
 
   return (
-    <div className="mt-3 rounded-xl border border-slate-900/8 bg-white/35 p-2.5 dark:border-white/12 dark:bg-slate-950/25">
+    <div className="mt-3 rounded-xl border border-white/50 bg-white/20 p-2.5 dark:border-white/16 dark:bg-white/[0.04]">
       <ul className="space-y-1.5">
         {(todo.subtasks ?? []).map((st) => (
           <li key={st.id} className="flex items-center gap-2">
