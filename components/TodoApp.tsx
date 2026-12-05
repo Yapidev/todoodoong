@@ -403,7 +403,7 @@ export default function TodoApp() {
               {doneCount > 0 && (
                 <button
                   onClick={requestClearDone}
-                  className="whitespace-nowrap rounded-full bg-rose-500/12 px-3 py-2 text-xs font-medium text-rose-700 transition hover:bg-rose-500/20 dark:bg-rose-500/25 dark:text-white dark:hover:bg-rose-500/35"
+                  className="glass-btn-danger whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-semibold tracking-[-0.01em] transition active:scale-[0.98]"
                 >
                   Hapus selesai ({doneCount})
                 </button>

@@ -355,42 +355,55 @@ body {
 .glass-btn-danger {
   background: linear-gradient(
     155deg var(--in-oklab),
-    rgb(225 29 72 / 0.82) 0%,
+    rgb(225 29 72 / 0.80) 0%,
     rgb(190 18 60 / 0.90) 100%
   );
-  border: 1px solid rgb(255 255 255 / 0.45);
+  border: 1px solid rgb(255 255 255 / 0.52);
   box-shadow:
     0 8px 20px -10px rgb(225 29 72 / 0.42),
-    inset 0 1px 0 0 rgb(255 255 255 / 0.48);
+    inset 0 1px 0 0 rgb(255 255 255 / 0.56),
+    inset 0 -1px 0 0 rgb(255 255 255 / 0.14);
   color: #ffffff;
 }
 
 .glass-btn-danger:hover {
   background: linear-gradient(
     155deg var(--in-oklab),
-    rgb(244 63 94 / 0.90) 0%,
+    rgb(244 63 94 / 0.88) 0%,
     rgb(225 29 72 / 0.96) 100%
   );
+  border-color: rgb(255 255 255 / 0.72);
+  box-shadow:
+    0 10px 22px -8px rgb(225 29 72 / 0.48),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.68),
+    inset 0 -1px 0 0 rgb(255 255 255 / 0.18);
 }
 
 .dark .glass-btn-danger {
   background: linear-gradient(
     155deg var(--in-oklab),
-    rgb(244 63 94 / 0.40) 0%,
-    rgb(225 29 72 / 0.28) 100%
+    rgb(244 63 94 / 0.36) 0%,
+    rgb(225 29 72 / 0.24) 100%
   );
-  border-color: rgb(253 164 175 / 0.45);
+  border-color: rgb(253 164 175 / 0.46);
   box-shadow:
     0 8px 20px -10px rgb(0 0 0 / 0.42),
-    inset 0 1px 0 0 rgb(255 255 255 / 0.36);
+    inset 0 1px 0 0 rgb(255 255 255 / 0.40),
+    inset 0 -1px 0 0 rgb(244 63 94 / 0.16);
+  color: #ffffff;
 }
 
 .dark .glass-btn-danger:hover {
   background: linear-gradient(
     155deg var(--in-oklab),
-    rgb(244 63 94 / 0.52) 0%,
-    rgb(225 29 72 / 0.38) 100%
+    rgb(244 63 94 / 0.48) 0%,
+    rgb(225 29 72 / 0.34) 100%
   );
+  border-color: rgb(254 205 211 / 0.64);
+  box-shadow:
+    0 10px 24px -8px rgb(0 0 0 / 0.48),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.52),
+    inset 0 -1px 0 0 rgb(244 63 94 / 0.22);
 }
 
 /* Scrollbar styling per modern-web-guidance */
