@@ -51,7 +51,9 @@ export default function TodoMeta({ todo }: { todo: Todo }) {
               clipRule="evenodd"
             />
           </svg>
-          {relativeDueLabel(todo.dueDate) ?? formatDue(todo.dueDate)}
+          {todo.status === "done"
+            ? formatDue(todo.dueDate)
+            : (relativeDueLabel(todo.dueDate) ?? formatDue(todo.dueDate))}
         </span>
       )}
     </span>

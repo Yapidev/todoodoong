@@ -240,3 +240,25 @@ describe("Navigasi bawah di mobile", () => {
     ).toBeInTheDocument();
   });
 });
+
+describe("Label tenggat tugas selesai", () => {
+  it("tidak menampilkan teks Terlambat untuk tugas berstatus done", async () => {
+    store.set(
+      "todo-app.todos",
+      JSON.stringify([
+        {
+          id: "d1",
+          text: "Final Project GCI",
+          status: "done",
+          createdAt: 1,
+          dueDate: "2020-01-15",
+        },
+      ])
+    );
+    await renderApp();
+
+    expect(screen.getByText("Final Project GCI")).toBeInTheDocument();
+    expect(screen.queryByText(/Terlambat/)).not.toBeInTheDocument();
+    expect(screen.getByText(/15 Jan 2020/)).toBeInTheDocument();
+  });
+});

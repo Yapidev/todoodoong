@@ -92,7 +92,11 @@ const CardBody = memo(function CardBody({
       </div>
       <TodoMeta todo={todo} />
       <div
-        className="mt-2.5 flex flex-wrap items-center gap-1.5"
+        className={`mt-2.5 flex flex-wrap items-center gap-1.5 transition-opacity ${
+          expanded
+            ? ""
+            : "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100"
+        }`}
         onPointerDownCapture={(e) => e.stopPropagation()}
       >
         <button
@@ -213,7 +217,7 @@ function QuickAdd({ onAdd }: { onAdd: (text: string) => void }) {
       }}
       placeholder="+ Tambah tugas"
       aria-label="Tambah tugas di kolom ini"
-      className="mt-3 w-full shrink-0 rounded-xl border border-white/55 bg-white/22 px-3 py-2 text-xs text-slate-900 outline-none transition placeholder:text-slate-600 focus:border-sky-500/80 focus:bg-white/50 focus:ring-2 focus:ring-sky-400/20 dark:border-white/18 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-slate-300/70 dark:focus:border-sky-400 dark:focus:bg-white/10"
+      className="mt-0.5 w-full shrink-0 rounded-xl border border-white/55 bg-white/22 px-3 py-2 text-xs text-slate-900 outline-none transition-colors placeholder:text-slate-600 focus:border-sky-500/80 focus:bg-white/50 focus:ring-2 focus:ring-sky-400/20 dark:border-white/18 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-slate-300 dark:focus:border-sky-400 dark:focus:bg-white/10"
     />
   );
 }
@@ -221,6 +225,7 @@ function QuickAdd({ onAdd }: { onAdd: (text: string) => void }) {
 function Column({
   status,
   todos,
+  headerAction,
   onEdit,
   onDelete,
   expandedId,
@@ -232,6 +237,7 @@ function Column({
 }: {
   status: Status;
   todos: Todo[];
+  headerAction?: React.ReactNode;
   onEdit: (todo: Todo) => void;
   onDelete: (id: string) => void;
   expandedId: string | null;
@@ -259,13 +265,16 @@ function Column({
         <h2 className="text-[13px] font-semibold tracking-[-0.01em] text-slate-900 dark:text-white">
           {column.label}
         </h2>
-        <span className="ml-auto rounded-full bg-slate-900/8 px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-slate-700 dark:bg-white/14 dark:text-white">
-          {todos.length}
-        </span>
+        <div className="ml-auto flex items-center gap-2">
+          {headerAction}
+          <span className="rounded-full bg-slate-900/8 px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-slate-700 dark:bg-white/14 dark:text-white">
+            {todos.length}
+          </span>
+        </div>
       </header>
       <div
         ref={setNodeRef}
-        className={`flex flex-1 flex-col gap-2.5 rounded-2xl p-1 transition lg:min-h-0 lg:overflow-y-auto lg:pr-1 ${
+        className={`flex flex-1 flex-col gap-2.5 rounded-2xl p-1 transition-colors lg:min-h-0 lg:overflow-y-auto lg:pr-1 ${
           showDropHint ? "bg-sky-400/15 ring-2 ring-sky-400/75" : ""
         }`}
       >
@@ -287,15 +296,15 @@ function Column({
             />
           ))}
         </SortableContext>
+        <QuickAdd onAdd={(text) => onQuickAdd(status, text)} />
         {todos.length === 0 && (
-          <div className="flex flex-1 items-center justify-center px-4 py-8">
-            <p className="text-center text-xs text-slate-400 dark:text-slate-400/70">
+          <div className="flex flex-1 items-center justify-center px-4 py-6">
+            <p className="text-center text-xs text-slate-500 dark:text-slate-300">
               Tarik kartu ke sini
             </p>
           </div>
         )}
       </div>
-      <QuickAdd onAdd={(text) => onQuickAdd(status, text)} />
     </section>
   );
 }
@@ -307,6 +316,7 @@ export default memo(function KanbanBoard({
   onMove,
   onReorder,
   onQuickAdd,
+  onClearDone,
   onSubtaskAdd,
   onSubtaskToggle,
   onSubtaskDelete,
@@ -317,6 +327,7 @@ export default memo(function KanbanBoard({
   onMove: (id: string, status: Status, beforeId?: string) => void;
   onReorder: (activeId: string, overId: string) => void;
   onQuickAdd: (status: Status, text: string) => void;
+  onClearDone?: () => void;
   onSubtaskAdd: (todoId: string, text: string) => void;
   onSubtaskToggle: (todoId: string, subtaskId: string) => void;
   onSubtaskDelete: (todoId: string, subtaskId: string) => void;
@@ -413,6 +424,17 @@ export default memo(function KanbanBoard({
             key={status}
             status={status}
             todos={byStatus[status]}
+            headerAction={
+              status === "done" && byStatus.done.length > 0 && onClearDone ? (
+                <button
+                  type="button"
+                  onClick={onClearDone}
+                  className="rounded-full px-2 py-0.5 text-[11px] font-medium text-rose-700 transition-colors hover:bg-rose-500/15 dark:text-rose-200 dark:hover:bg-rose-500/25"
+                >
+                  Bersihkan
+                </button>
+              ) : undefined
+            }
             onEdit={onEdit}
             onDelete={onDelete}
             expandedId={expandedId}

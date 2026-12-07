@@ -451,22 +451,13 @@ export default function TodoApp() {
                 <h1 className="text-xl font-semibold leading-tight tracking-[-0.025em] text-slate-900 sm:text-2xl dark:text-white">
                   Todoodoong
                 </h1>
-                <p className="mt-0.5 truncate text-[13px] leading-snug text-slate-600 dark:text-slate-300/80">
+                <p className="mt-0.5 truncate text-[13px] leading-snug text-slate-600 dark:text-slate-300">
                   Catat tugas, atur urutan, pilih tampilan sesuai kebutuhanmu.
                 </p>
               </div>
             </div>
 
             <div className="flex w-full shrink-0 flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap sm:justify-end">
-              {doneCount > 0 && (
-                <button
-                  onClick={requestClearDone}
-                  className="glass-btn-danger whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-semibold tracking-[-0.01em] transition active:scale-[0.98]"
-                >
-                  Hapus selesai ({doneCount})
-                </button>
-              )}
-
               <button
                 onClick={() => setIsModalOpen(true)}
                 className="glass-btn-primary flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-semibold tracking-[-0.01em] transition active:scale-[0.98] sm:flex-initial"
@@ -541,28 +532,28 @@ export default function TodoApp() {
             className="mb-4 grid shrink-0 grid-cols-2 gap-3 lg:grid-cols-4"
           >
             <div className="glass-panel flex flex-col justify-between rounded-2xl px-4 py-3">
-              <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300/80">
+              <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300">
                 Tugas Aktif
               </span>
               <div className="mt-1.5 flex items-baseline gap-2">
                 <span className="text-2xl font-semibold leading-none tracking-[-0.03em] tabular-nums text-slate-900 dark:text-white">
                   {activeCount}
                 </span>
-                <span className="text-xs text-slate-500 dark:text-slate-300/75">
+                <span className="text-xs text-slate-600 dark:text-slate-300">
                   dari {todos.length} total
                 </span>
               </div>
             </div>
 
             <div className="glass-panel flex flex-col justify-between rounded-2xl px-4 py-3">
-              <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300/80">
+              <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300">
                 Dalam Proses
               </span>
               <div className="mt-1.5 flex items-baseline gap-2">
                 <span className="text-2xl font-semibold leading-none tracking-[-0.03em] tabular-nums text-slate-900 dark:text-white">
                   {doingCount}
                 </span>
-                <span className="text-xs text-slate-500 dark:text-slate-300/75">
+                <span className="text-xs text-slate-600 dark:text-slate-300">
                   sedang fokus
                 </span>
               </div>
@@ -570,7 +561,7 @@ export default function TodoApp() {
 
             <div className="glass-panel flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
               <div>
-                <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300/80">
+                <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300">
                   Progres
                 </span>
                 <p className="mt-1 text-lg font-semibold leading-none tracking-[-0.02em] tabular-nums text-slate-900 dark:text-white">
@@ -581,7 +572,7 @@ export default function TodoApp() {
             </div>
 
             <div className="glass-panel flex flex-col justify-between rounded-2xl px-4 py-3">
-              <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300/80">
+              <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-slate-600 dark:text-slate-300">
                 Perhatian
               </span>
               <div className="mt-1.5 flex items-baseline gap-2">
@@ -590,7 +581,7 @@ export default function TodoApp() {
                     <span className="text-2xl font-semibold leading-none tracking-[-0.03em] tabular-nums text-rose-600 dark:text-rose-300">
                       {overdueCount}
                     </span>
-                    <span className="text-xs text-rose-700/85 dark:text-rose-200/85">
+                    <span className="text-xs text-rose-700 dark:text-rose-200">
                       lewat tenggat
                     </span>
                   </>
@@ -599,7 +590,7 @@ export default function TodoApp() {
                     <span className="text-2xl font-semibold leading-none tracking-[-0.03em] tabular-nums text-slate-900 dark:text-white">
                       {highPriorityCount}
                     </span>
-                    <span className="text-xs text-slate-600 dark:text-slate-300/80">
+                    <span className="text-xs text-slate-600 dark:text-slate-300">
                       prioritas tinggi
                     </span>
                   </>
@@ -664,6 +655,14 @@ export default function TodoApp() {
 
               {view !== "kanban" && (
                 <div className="ml-auto flex shrink-0 items-center gap-2 text-xs text-slate-600 dark:text-slate-200">
+                  {doneCount > 0 && (
+                    <button
+                      onClick={requestClearDone}
+                      className="whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-500/15 dark:text-rose-200 dark:hover:bg-rose-500/25"
+                    >
+                      Hapus selesai ({doneCount})
+                    </button>
+                  )}
                   <svg
                     viewBox="0 0 20 20"
                     fill="currentColor"
@@ -695,6 +694,7 @@ export default function TodoApp() {
                 onMove={moveTodo}
                 onReorder={reorderTodo}
                 onQuickAdd={quickAddTodo}
+                onClearDone={doneCount > 0 ? requestClearDone : undefined}
                 onSubtaskAdd={addSubtask}
                 onSubtaskToggle={toggleSubtask}
                 onSubtaskDelete={deleteSubtask}
@@ -723,29 +723,26 @@ export default function TodoApp() {
           </div>
 
           {todos.length === 0 && (
-            <p className="mt-4 shrink-0 text-center text-xs text-slate-500 dark:text-slate-300/75">
+            <p className="mt-4 shrink-0 text-center text-xs text-slate-600 dark:text-slate-300">
               {EMPTY_HINTS[view]}
             </p>
           )}
 
           {todos.length > 0 && filtered.length === 0 && isFiltering && (
-            <p className="mt-5 shrink-0 text-center text-xs text-slate-500 dark:text-slate-300/75">
+            <p className="mt-5 shrink-0 text-center text-xs text-slate-600 dark:text-slate-300">
               Tidak ada tugas yang cocok dengan pencarian/filter.
             </p>
           )}
 
           {todos.length > 0 && (
-            <footer className="mt-4 flex shrink-0 items-center justify-between text-xs text-slate-600 dark:text-slate-300/75">
-              <p className="tabular-nums">
-                {activeCount} tugas aktif dari {todos.length} total
-              </p>
-              <p className="hidden sm:block">
+            <footer className="mt-4 hidden shrink-0 items-center justify-end text-xs text-slate-600 sm:flex dark:text-slate-300">
+              <p>
                 Tekan{" "}
-                <kbd className="rounded bg-white/50 px-1.5 py-0.5 font-mono text-[10px] text-slate-700 dark:bg-white/12 dark:text-slate-200">
+                <kbd className="rounded bg-white/50 px-1.5 py-0.5 font-mono text-[10px] text-slate-700 dark:bg-white/14 dark:text-slate-100">
                   /
                 </kbd>{" "}
                 untuk cari,{" "}
-                <kbd className="rounded bg-white/50 px-1.5 py-0.5 font-mono text-[10px] text-slate-700 dark:bg-white/12 dark:text-slate-200">
+                <kbd className="rounded bg-white/50 px-1.5 py-0.5 font-mono text-[10px] text-slate-700 dark:bg-white/14 dark:text-slate-100">
                   1–4
                 </kbd>{" "}
                 ganti tampilan
@@ -978,6 +975,7 @@ export default function TodoApp() {
               <button
                 key={v.key}
                 onClick={() => setView(v.key)}
+                title={`${v.label} (${i + 1})`}
                 aria-current={active ? "page" : undefined}
                 className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium tracking-[-0.01em] transition sm:px-4 sm:text-[13px] ${
                   active
@@ -987,12 +985,6 @@ export default function TodoApp() {
               >
                 {VIEW_ICONS[v.key]}
                 <span>{v.label}</span>
-                <kbd
-                  aria-hidden="true"
-                  className="hidden rounded-full bg-slate-900/8 px-1.5 py-0.5 font-mono text-[10px] font-normal text-slate-500 sm:inline dark:bg-white/14 dark:text-slate-200"
-                >
-                  {i + 1}
-                </kbd>
               </button>
             );
           })}

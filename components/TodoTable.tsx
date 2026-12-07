@@ -76,7 +76,9 @@ export default memo(function TodoTable({
                 }`}
               >
                 {todo.dueDate
-                  ? (relativeDueLabel(todo.dueDate) ?? formatDue(todo.dueDate))
+                  ? todo.status === "done"
+                    ? formatDue(todo.dueDate)
+                    : (relativeDueLabel(todo.dueDate) ?? formatDue(todo.dueDate))
                   : "-"}
               </td>
               <td className="whitespace-nowrap px-4 py-3.5 text-slate-600 dark:text-slate-300">
