@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T02:42:00Z",
+  "title": "Design System: Todoodoong",
+  "extensions": {
+    "colorMeta": {
+      "sky-prism": {
+        "role": "primary",
+        "displayName": "Sky Prism",
+        "canonical": "#0284c7",
+        "tonalRamp": ["#082f49", "#0c4a6e", "#075985", "#0369a1", "#0284c7", "#38bdf8", "#7dd3fc", "#e0f2fe"]
+      },
+      "sky-prism-dark": {
+        "role": "primary",
+        "displayName": "Sky Prism (Dark)",
+        "canonical": "#38bdf8",
+        "tonalRamp": ["#082f49", "#0c4a6e", "#0369a1", "#0284c7", "#0ea5e9", "#38bdf8", "#7dd3fc", "#e0f2fe"]
+      },
+      "rose-alert": {
+        "role": "secondary",
+        "displayName": "Rose Alert",
+        "canonical": "#e11d48",
+        "tonalRamp": ["#4c0519", "#881337", "#9f1239", "#be123c", "#e11d48", "#f43f5e", "#fda4af", "#ffe4e6"]
+      },
+      "emerald-clear": {
+        "role": "secondary",
+        "displayName": "Emerald Clear",
+        "canonical": "#047857",
+        "tonalRamp": ["#022c22", "#064e3b", "#065f46", "#047857", "#10b981", "#34d399", "#6ee7b7", "#d1fae5"]
+      },
+      "amber-focus": {
+        "role": "secondary",
+        "displayName": "Amber Focus",
+        "canonical": "#d97706",
+        "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fcd34d", "#fef3c7"]
+      },
+      "mist-canvas": {
+        "role": "neutral",
+        "displayName": "Mist Canvas",
+        "canonical": "#cfe2f5",
+        "tonalRamp": ["#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#bdd8f2", "#cfe2f5", "#f0f7ff"]
+      },
+      "abyss-canvas": {
+        "role": "neutral",
+        "displayName": "Abyss Canvas",
+        "canonical": "#070d19",
+        "tonalRamp": ["#040811", "#070d19", "#0d1729", "#17233a", "#26354f", "#475569", "#94a3b8", "#f8fafc"]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Ink Primary",
+        "canonical": "#0b1324",
+        "tonalRamp": ["#060b16", "#0b1324", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#f8fafc"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#334155",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9"]
+      },
+      "snow-primary": {
+        "role": "neutral",
+        "displayName": "Snow Primary",
+        "canonical": "#f8fafc",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f8fafc"]
+      },
+      "snow-muted": {
+        "role": "neutral",
+        "displayName": "Snow Muted",
+        "canonical": "#cbd5e1",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f8fafc"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Judul aplikasi utama di header." },
+      "title": { "displayName": "Title", "purpose": "Judul dialog modal." },
+      "body": { "displayName": "Body", "purpose": "Judul kartu tugas dan isi tabel/daftar." },
+      "label": { "displayName": "Label", "purpose": "Header kartu telemetri, kolom tabel, dan lencana metadata." },
+      "mono": { "displayName": "Mono", "purpose": "Petunjuk pintasan keyboard (N, /, 1-4)." }
+    },
+    "shadows": [
+      {
+        "name": "floating-window",
+        "value": "0 20px 44px -16px rgb(15 23 42 / 0.15), inset 0 1px 0 0 rgb(255 255 255 / 0.94)",
+        "purpose": "Jendela kaca utama di atas kanvas atmosfer."
+      },
+      {
+        "name": "floating-capsule",
+        "value": "0 12px 26px -10px rgb(15 23 42 / 0.16), inset 0 1px 0 0 rgb(255 255 255 / 0.96)",
+        "purpose": "Dock bawah, sidebar utilitas kanan, dan toast."
+      },
+      {
+        "name": "modal-dropdown",
+        "value": "0 20px 48px -14px rgb(15 23 42 / 0.22), inset 0 1px 0 0 rgb(255 255 255 / 0.98)",
+        "purpose": "Modal dan menu dropdown berportal."
+      },
+      {
+        "name": "task-card",
+        "value": "0 4px 12px -6px rgb(15 23 42 / 0.10), inset 0 1px 0 0 rgb(255 255 255 / 0.94)",
+        "purpose": "Kartu tugas di dalam kolom Kanban atau daftar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Transisi masuk halus (110-150ms) untuk modal, dropdown, toast, dan item baru."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Glass Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA utama (+ Tambah Tugas, Simpan) dengan gradien kaca biru langit dan tepi spekular.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">+ Tambah Tugas <kbd class=\"ds-kbd\">N</kbd></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; padding: 8px 16px; font-size: 13px; font-weight: 600; color: #ffffff; background: linear-gradient(150deg, rgb(14 165 233 / 0.68) 0%, rgb(2 132 199 / 0.56) 55%, rgb(56 189 248 / 0.64) 100%); border: 1px solid rgb(255 255 255 / 0.72); box-shadow: 0 6px 16px -8px rgb(2 132 199 / 0.40), inset 0 1px 0 0 rgb(255 255 255 / 0.76); cursor: pointer; transition: background 150ms ease, border-color 150ms ease, transform 150ms ease; } .ds-btn-primary:hover { background: linear-gradient(150deg, rgb(14 165 233 / 0.80) 0%, rgb(2 132 199 / 0.68) 55%, rgb(56 189 248 / 0.76) 100%); border-color: rgb(255 255 255 / 0.90); } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus-ring, #0284c7); outline-offset: 2px; } .ds-kbd { border-radius: 9999px; background: rgb(255 255 255 / 0.20); padding: 2px 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 500; }"
+    },
+    {
+      "name": "Danger Glass Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Tombol konfirmasi hapus permanen bergaya kaca merah mawar.",
+      "html": "<button class=\"ds-btn-danger\" type=\"button\">Hapus</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; padding: 8px 16px; font-size: 14px; font-weight: 600; color: #ffffff; background: linear-gradient(150deg, rgb(225 29 72 / 0.68) 0%, rgb(190 18 60 / 0.56) 55%, rgb(244 63 94 / 0.64) 100%); border: 1px solid rgb(255 255 255 / 0.68); box-shadow: 0 6px 16px -8px rgb(225 29 72 / 0.40), inset 0 1px 0 0 rgb(255 255 255 / 0.72); cursor: pointer; transition: background 150ms ease, border-color 150ms ease; } .ds-btn-danger:hover { background: linear-gradient(150deg, rgb(244 63 94 / 0.80) 0%, rgb(225 29 72 / 0.68) 55%, rgb(251 113 133 / 0.76) 100%); border-color: rgb(255 255 255 / 0.88); } .ds-btn-danger:focus-visible { outline: 2px solid var(--focus-ring, #0284c7); outline-offset: 2px; }"
+    },
+    {
+      "name": "Glass Task Card",
+      "kind": "card",
+      "refersTo": "card-task",
+      "description": "Kartu tugas translusen tanpa nested blur dengan lencana prioritas dan tenggat.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-title\">Final Project GCI</p><div class=\"ds-card-meta\"><span class=\"ds-chip-high\">Tinggi</span><span class=\"ds-chip-due\">2 hari lagi</span></div></div>",
+      "css": ".ds-card { border-radius: 16px; padding: 12px 14px; background: linear-gradient(150deg, rgb(255 255 255 / 0.44) 0%, rgb(255 255 255 / 0.20) 55%, rgb(255 255 255 / 0.32) 100%); border: 1px solid rgb(255 255 255 / 0.80); box-shadow: 0 4px 12px -6px rgb(15 23 42 / 0.10), inset 0 1px 0 0 rgb(255 255 255 / 0.94); transition: transform 150ms ease, border-color 150ms ease; } .ds-card:hover { transform: translateY(-2px); border-color: rgb(255 255 255 / 0.96); } .ds-card-title { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--foreground, #0b1324); } .ds-card-meta { margin-top: 8px; display: flex; gap: 6px; font-size: 11px; font-weight: 500; } .ds-chip-high { border-radius: 9999px; padding: 2px 8px; background: rgb(244 63 94 / 0.14); color: #be123c; } .ds-chip-due { border-radius: 9999px; padding: 2px 8px; background: rgb(15 23 42 / 0.06); color: #334155; }"
+    },
+    {
+      "name": "Glass Input",
+      "kind": "input",
+      "refersTo": "input-glass",
+      "description": "Kolom input kaca cekung untuk form tugas dan pencarian.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Tugas baru...\" />",
+      "css": ".ds-input { width: 100%; border-radius: 12px; padding: 10px 14px; font-size: 14px; color: var(--foreground, #0b1324); background: linear-gradient(180deg, rgb(255 255 255 / 0.42) 0%, rgb(255 255 255 / 0.24) 100%); border: 1px solid rgb(255 255 255 / 0.72); box-shadow: inset 0 1px 2px rgb(15 23 42 / 0.05); outline: none; transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease; } .ds-input:focus { background: rgb(255 255 255 / 0.62); border-color: rgb(2 132 199 / 0.75); box-shadow: 0 0 0 3px rgb(14 165 233 / 0.20); }"
+    },
+    {
+      "name": "Floating View Dock",
+      "kind": "nav",
+      "description": "Kapsul navigasi mengambang di bawah layar untuk berpindah tampilan (Kanban, Tabel, List, Checkbox).",
+      "html": "<nav class=\"ds-dock\" aria-label=\"Pilih tampilan\"><button class=\"ds-dock-btn ds-dock-active\" type=\"button\">Kanban</button><button class=\"ds-dock-btn\" type=\"button\">Tabel</button><button class=\"ds-dock-btn\" type=\"button\">List</button></nav>",
+      "css": ".ds-dock { display: inline-flex; align-items: center; gap: 4px; border-radius: 9999px; padding: 6px; background: linear-gradient(165deg, rgb(255 255 255 / 0.44) 0%, rgb(255 255 255 / 0.20) 52%, rgb(255 255 255 / 0.34) 100%); border: 1px solid rgb(255 255 255 / 0.86); box-shadow: 0 12px 26px -10px rgb(15 23 42 / 0.16), inset 0 1px 0 0 rgb(255 255 255 / 0.96); } .ds-dock-btn { border-radius: 9999px; border: 1px solid transparent; background: transparent; padding: 8px 14px; font-size: 13px; font-weight: 500; color: #334155; cursor: pointer; transition: background 150ms ease, color 150ms ease; } .ds-dock-btn:hover { background: rgb(255 255 255 / 0.35); color: #0f172a; } .ds-dock-btn:focus-visible { outline: 2px solid var(--focus-ring, #0284c7); outline-offset: 2px; } .ds-dock-active { background: rgb(255 255 255 / 0.55); border-color: rgb(255 255 255 / 0.85); color: #0f172a; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 4px 12px -4px rgb(15 23 42 / 0.14); }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "description": "Lencana kapsul dengan ikon geometris untuk status Belum Mulai, Sedang Berjalan, dan Selesai.",
+      "html": "<span class=\"ds-status-doing\"><svg viewBox=\"0 0 16 16\" width=\"12\" height=\"12\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5.75\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 4.25A3.75 3.75 0 0 1 8 11.75Z\" fill=\"currentColor\"/></svg>Sedang Berjalan</span>",
+      "css": ".ds-status-doing { display: inline-flex; align-items: center; gap: 6px; border-radius: 9999px; border: 1px solid rgb(245 158 11 / 0.25); background: rgb(251 191 36 / 0.20); padding: 2px 10px; font-size: 12px; font-weight: 500; color: #78350f; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clear Glass Desk",
+    "overview": "Todoodoong adalah ruang kerja tugas harian bergaya Transparent Liquid Glass yang menempatkan keterbacaan dan kecepatan interaksi di atas dekorasi. Permukaan kaca bening dengan tepi spekular tipis membiarkan gradasi atmosfer latar menembus lembut tanpa mengorbankan kontras teks maupun performa GPU.\n\nSeluruh antarmuka dibangun dalam mode Operate: mahasiswa dan pelajar dapat memindai status tugas, menyeret kartu antar kolom Kanban, atau berpindah ke tampilan Tabel, List, dan Checkbox dalam satu klik tanpa distraksi visual berlebih.",
+    "keyCharacteristics": [
+      "Kaca transparan satu-lapis (single-pass blur) pada bingkai jendela, dock mengambang, dan modal — tanpa blur bersarang di dalam kartu.",
+      "Sorotan tepi atas (top specular rim) yang menandai batas bidang di mode terang maupun gelap.",
+      "Hirarki aksi yang ketat: satu CTA utama (+ Tambah Tugas), aksi destruktif ditempatkan kontekstual di area tugas selesai.",
+      "Indikator status seragam berbasis ikon geometris bersih (Belum Mulai, Sedang Berjalan, Selesai)."
+    ],
+    "rules": [
+      {
+        "name": "The Single-Pass Glass Rule",
+        "body": "Efek backdrop-filter: blur() hanya diterapkan pada kontainer mengambang terluar (jendela utama, kapsul dock/rail, modal, dropdown). Panel dan kartu di dalam jendela memakai lapisan gradien translusen tanpa blur bersarang agar scroll dan drag tetap 60fps.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Metric Rule",
+        "body": "Setiap angka yang berubah dinamis (penghitung tugas aktif, persentase progres, jumlah kartu kolom, rasio subtugas done/total) wajib memakai tabular-nums.",
+        "section": "typography"
+      },
+      {
+        "name": "The Specular Rim Rule",
+        "body": "Setiap bidang kaca wajib memiliki border tipis (1px) dan inset 0 1px 0 di tepi atas agar batas bidang tetap tajam di atas gradasi gelap maupun terang.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do jaga kontras teks >=4.5:1 di atas kaca terang maupun gelap (termasuk teks empty-state dan metadata).",
+      "Do pertahankan target sentuh minimal 28x28px di desktop dan 36-44px pada perangkat pointer: coarse.",
+      "Do bungkus backdrop-filter hanya di permukaan mengambang terluar agar performa scroll/drag tetap ringan.",
+      "Do gunakan toast in-app (Toast dengan varian success / error) untuk umpan balik operasi, bukan dialog bawaan browser."
+    ],
+    "donts": [
+      "Don't menumpuk backdrop-filter di dalam .glass-window atau menambahkan backdrop-blur penuh layar di overlay modal.",
+      "Don't menambahkan window.alert() atau window.confirm() bawaan browser.",
+      "Don't menandai tugas berstatus done sebagai \"Terlambat\" meski tanggal tenggatnya sudah lewat.",
+      "Don't menambahkan lebih dari 3 gradien pada .spatial-bg demi kecepatan rasterisasi zoom/pan."
+    ]
+  }
+}
