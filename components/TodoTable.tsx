@@ -1,24 +1,11 @@
 import { memo } from "react";
 import StatusBadge from "./StatusBadge";
+import { formatDue, PRIORITY_STYLES } from "./todo-format";
 import { isOverdue, relativeDueLabel, subtaskProgress } from "./todo-logic";
-import { priorityLabel, type Priority, type Todo } from "./todo-types";
-
-const PRIORITY_STYLES: Record<Priority, string> = {
-  low: "bg-sky-500/12 text-sky-700 dark:bg-sky-400/16 dark:text-sky-200",
-  medium: "bg-amber-500/14 text-amber-800 dark:bg-amber-400/18 dark:text-amber-200",
-  high: "bg-rose-500/14 text-rose-700 dark:bg-rose-400/18 dark:text-rose-200",
-};
+import { priorityLabel, type Todo } from "./todo-types";
 
 function formatDate(timestamp: number): string {
   return new Date(timestamp).toLocaleDateString("id-ID", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
-
-function formatDue(dueDate: string): string {
-  return new Date(`${dueDate}T00:00:00`).toLocaleDateString("id-ID", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -122,16 +109,18 @@ export default memo(function TodoTable({
                 {formatDate(todo.createdAt)}
               </td>
               <td className="whitespace-nowrap px-4 py-3.5 text-right">
-                <div className="inline-flex items-center gap-1">
+                <div className="inline-flex items-center gap-1.5">
                   <button
+                    type="button"
                     onClick={() => onEdit(todo)}
-                    className="rounded-full bg-slate-900/6 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-900/12 hover:text-slate-950 dark:bg-white/12 dark:text-white dark:hover:bg-white/22 dark:hover:text-white"
+                    className="min-h-7 rounded-full bg-slate-900/6 px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-900/12 hover:text-slate-950 [@media(pointer:coarse)]:min-h-9 dark:bg-white/12 dark:text-white dark:hover:bg-white/22 dark:hover:text-white"
                   >
                     Edit
                   </button>
                   <button
+                    type="button"
                     onClick={() => onDelete(todo.id)}
-                    className="rounded-full bg-slate-900/6 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-rose-500/15 hover:text-rose-700 dark:bg-white/12 dark:text-white dark:hover:bg-rose-500/25 dark:hover:text-rose-100"
+                    className="min-h-7 rounded-full bg-slate-900/6 px-3 py-1 text-xs font-medium text-slate-700 transition hover:bg-rose-500/15 hover:text-rose-700 [@media(pointer:coarse)]:min-h-9 dark:bg-white/12 dark:text-white dark:hover:bg-rose-500/25 dark:hover:text-rose-100"
                   >
                     Hapus
                   </button>

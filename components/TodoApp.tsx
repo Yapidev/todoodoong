@@ -117,6 +117,8 @@ const SORTS: { key: SortKey; label: string }[] = [
   { key: "due", label: "Tenggat" },
 ];
 
+const SORT_OPTIONS = SORTS.map((o) => ({ value: o.key, label: o.label }));
+
 const EMPTY_HINTS: Record<View, string> = {
   kanban: "Belum ada tugas. Tambahkan tugas pertamamu, lalu tarik kartu antar kolom!",
   table: "Belum ada tugas untuk ditampilkan dalam tabel.",
@@ -182,18 +184,22 @@ export default function TodoApp() {
     id: number;
     message: string;
     action?: React.ReactNode;
+    variant?: "success" | "error";
   } | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const showToast = useCallback((message: string, action?: React.ReactNode) => {
-    const id = Date.now();
-    setToast({ id, message, action });
-    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = setTimeout(
-      () => setToast((t) => (t && t.id === id ? null : t)),
-      5000
-    );
-  }, []);
+  const showToast = useCallback(
+    (message: string, action?: React.ReactNode, variant: "success" | "error" = "success") => {
+      const id = Date.now();
+      setToast({ id, message, action, variant });
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = setTimeout(
+        () => setToast((t) => (t && t.id === id ? null : t)),
+        5000
+      );
+    },
+    []
+  );
 
   useEffect(() => {
     return () => {
@@ -370,7 +376,7 @@ export default function TodoApp() {
           added > 0 ? `${added} tugas diimpor` : "Tidak ada tugas baru untuk diimpor"
         );
       } catch {
-        window.alert("Gagal mengimpor: format file tidak dikenali.");
+        showToast("Gagal mengimpor: format file tidak dikenali.", undefined, "error");
       }
     };
     reader.readAsText(file);
@@ -626,9 +632,9 @@ export default function TodoApp() {
                     type="button"
                     onClick={() => setSearch("")}
                     aria-label="Hapus filter pencarian"
-                    className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-900/8 text-slate-600 transition hover:bg-slate-900/15 hover:text-slate-950 dark:bg-white/15 dark:text-white dark:hover:bg-white/25 dark:hover:text-white"
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-900/8 text-slate-600 transition hover:bg-slate-900/15 hover:text-slate-950 dark:bg-white/15 dark:text-white dark:hover:bg-white/25 dark:hover:text-white"
                   >
-                    <svg viewBox="0 0 20 20" fill="currentColor" className="h-3 w-3">
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="h-3.5 w-3.5">
                       <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
                     </svg>
                   </button>
@@ -674,7 +680,7 @@ export default function TodoApp() {
                   <GlassSelect
                     size="sm"
                     value={sortKey}
-                    options={SORTS.map((o) => ({ value: o.key, label: o.label }))}
+                    options={SORT_OPTIONS}
                     onChange={setSortKey}
                     ariaLabel="Urutkan tugas"
                     className="min-w-[118px]"
@@ -830,6 +836,7 @@ export default function TodoApp() {
         <Toast
           message={toast.message}
           action={toast.action}
+          variant={toast.variant}
           onClose={() => setToast(null)}
         />
       )}
@@ -861,6 +868,7 @@ export default function TodoApp() {
                 onKeyDown={(e) => {
                   if (e.key === "Enter") setIsSearchOpen(false);
                 }}
+                aria-label="Cari tugas atau subtugas"
                 placeholder="Cari tugas atau subtugas... (tekan /)"
                 className="glass-input w-full rounded-2xl py-2.5 pl-10 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 dark:text-white dark:placeholder:text-slate-300/65"
               />

@@ -47,6 +47,7 @@ const PRIORITY_OPTIONS: GlassSelectOption<PriorityChoice>[] = [
 function TodoFormFields({
   text,
   onTextChange,
+  error,
   status,
   onStatusChange,
   priority,
@@ -57,6 +58,7 @@ function TodoFormFields({
 }: {
   text: string;
   onTextChange: (v: string) => void;
+  error?: string | null;
   status: Status;
   onStatusChange: (v: Status) => void;
   priority: PriorityChoice;
@@ -66,21 +68,40 @@ function TodoFormFields({
   placeholder?: string;
 }) {
   const id = useId();
+  const textId = `todo-text-${id}`;
+  const errorId = `todo-error-${id}`;
   const statusId = `todo-status-${id}`;
   const priorityId = `todo-priority-${id}`;
   const dueDateId = `todo-due-${id}`;
 
   return (
     <>
-      <input
-        type="text"
-        name="text"
-        value={text}
-        autoFocus
-        onChange={(e) => onTextChange(e.target.value)}
-        placeholder={placeholder}
-        className={inputClass}
-      />
+      <div>
+        <label htmlFor={textId} className="sr-only">
+          Nama tugas
+        </label>
+        <input
+          id={textId}
+          type="text"
+          name="text"
+          value={text}
+          autoFocus
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? errorId : undefined}
+          onChange={(e) => onTextChange(e.target.value)}
+          placeholder={placeholder}
+          className={inputClass}
+        />
+        {error && (
+          <p
+            id={errorId}
+            role="alert"
+            className="mt-1.5 text-xs font-medium text-rose-700 dark:text-rose-300"
+          >
+            {error}
+          </p>
+        )}
+      </div>
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label
@@ -167,6 +188,7 @@ export function AddTodoForm({
   onAdded: (message: string) => void;
 }) {
   const [input, setInput] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const [newStatus, setNewStatus] = useState<Status>("todo");
   const [newDueDate, setNewDueDate] = useState("");
   const [newPriority, setNewPriority] = useState<PriorityChoice>("none");
@@ -174,7 +196,10 @@ export function AddTodoForm({
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const text = input.trim();
-    if (!text) return;
+    if (!text) {
+      setError("Nama tugas tidak boleh kosong.");
+      return;
+    }
     const todo: Todo = {
       id: generateId(),
       text,
@@ -193,7 +218,11 @@ export function AddTodoForm({
       <form onSubmit={handleSubmit} className="space-y-3.5">
         <TodoFormFields
           text={input}
-          onTextChange={setInput}
+          onTextChange={(v) => {
+            setInput(v);
+            if (error) setError(null);
+          }}
+          error={error}
           status={newStatus}
           onStatusChange={setNewStatus}
           priority={newPriority}

@@ -167,6 +167,8 @@ export default function GlassSelect<T extends string>({
       ? "rounded-full px-3 py-1.5 text-xs"
       : "w-full rounded-xl px-3.5 py-2.5 text-sm";
 
+  const activeOptionId = open ? `${listboxId}-opt-${activeIndex}` : undefined;
+
   return (
     <>
       <button
@@ -178,9 +180,10 @@ export default function GlassSelect<T extends string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listboxId}
+        aria-activedescendant={activeOptionId}
         onClick={toggleOpen}
         onKeyDown={handleTriggerKeyDown}
-        className={`glass-input inline-flex cursor-pointer items-center justify-between gap-2 text-left font-medium text-slate-900 outline-none transition dark:text-white ${sizeClasses} ${className}`}
+        className={`glass-input inline-flex cursor-pointer items-center justify-between gap-2 text-left font-medium text-slate-900 transition dark:text-white ${sizeClasses} ${className}`}
       >
         <span className="flex min-w-0 items-center gap-2 truncate">
           {selected?.icon}
@@ -228,6 +231,7 @@ export default function GlassSelect<T extends string>({
               return (
                 <button
                   key={opt.value}
+                  id={`${listboxId}-opt-${idx}`}
                   type="button"
                   role="option"
                   aria-selected={isSelected}

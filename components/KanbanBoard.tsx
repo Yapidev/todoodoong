@@ -7,8 +7,9 @@ import {
   DndContext,
   DragOverlay,
   KeyboardSensor,
-  PointerSensor,
+  MouseSensor,
   pointerWithin,
+  TouchSensor,
   useDndContext,
   useDroppable,
   useSensor,
@@ -78,7 +79,7 @@ const CardBody = memo(function CardBody({
         <span
           aria-hidden="true"
           title="Tarik untuk memindahkan / mengurutkan"
-          className="mt-0.5 shrink-0 cursor-grab text-slate-400 transition group-hover:text-slate-600 dark:text-white/30 dark:group-hover:text-white/70"
+          className="mt-0.5 shrink-0 cursor-grab touch-none text-slate-400 transition group-hover:text-slate-600 dark:text-white/30 dark:group-hover:text-white/70"
         >
           <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
             <circle cx="7.5" cy="4.5" r="1.3" />
@@ -100,29 +101,34 @@ const CardBody = memo(function CardBody({
         onPointerDownCapture={(e) => e.stopPropagation()}
       >
         <button
+          type="button"
           onClick={() => onEdit(todo)}
           aria-label="Edit tugas"
-          className="rounded-full bg-slate-900/6 px-2.5 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-900/12 hover:text-slate-950 dark:bg-white/12 dark:text-white dark:hover:bg-white/22 dark:hover:text-white"
+          className="min-h-7 rounded-full bg-slate-900/6 px-3 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-slate-900/12 hover:text-slate-950 [@media(pointer:coarse)]:min-h-9 [@media(pointer:coarse)]:px-3.5 dark:bg-white/12 dark:text-white dark:hover:bg-white/22 dark:hover:text-white"
         >
           Edit
         </button>
         <button
+          type="button"
           onClick={() => onDelete(todo.id)}
           aria-label="Hapus tugas"
-          className="rounded-full bg-slate-900/6 px-2.5 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-rose-500/15 hover:text-rose-700 dark:bg-white/12 dark:text-white dark:hover:bg-rose-500/25 dark:hover:text-rose-100"
+          className="min-h-7 rounded-full bg-slate-900/6 px-3 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-rose-500/15 hover:text-rose-700 [@media(pointer:coarse)]:min-h-9 [@media(pointer:coarse)]:px-3.5 dark:bg-white/12 dark:text-white dark:hover:bg-rose-500/25 dark:hover:text-rose-100"
         >
           Hapus
         </button>
         {hasSubtasks && onExpand && (
           <button
+            type="button"
             onClick={() => onExpand(todo.id)}
             aria-label={expanded ? "Tutup subtugas" : "Buka subtugas"}
+            aria-expanded={expanded}
             title={expanded ? "Tutup subtugas" : "Buka subtugas"}
-            className="ml-auto flex h-6 w-6 items-center justify-center rounded-full bg-slate-900/6 text-slate-600 transition hover:bg-slate-900/12 hover:text-slate-950 dark:bg-white/12 dark:text-white dark:hover:bg-white/22 dark:hover:text-white"
+            className="ml-auto flex h-7 w-7 items-center justify-center rounded-full bg-slate-900/6 text-slate-600 transition hover:bg-slate-900/12 hover:text-slate-950 [@media(pointer:coarse)]:h-9 [@media(pointer:coarse)]:w-9 dark:bg-white/12 dark:text-white dark:hover:bg-white/22 dark:hover:text-white"
           >
             <svg
               viewBox="0 0 20 20"
               fill="currentColor"
+              aria-hidden="true"
               className={`h-3.5 w-3.5 transition ${expanded ? "rotate-90" : ""}`}
             >
               <path
@@ -181,7 +187,7 @@ const SortableCard = memo(function SortableCard({
       {...attributes}
       onDoubleClick={() => onEdit(todo)}
       title="Klik dua kali untuk edit, tarik untuk pindah / mengurutkan"
-      className={`cursor-grab touch-none ${isDragging ? "opacity-35" : ""}`}
+      className={`cursor-grab select-none ${isDragging ? "opacity-35" : ""}`}
     >
       <CardBody
         todo={todo}
@@ -225,7 +231,7 @@ function QuickAdd({ onAdd }: { onAdd: (text: string) => void }) {
 function Column({
   status,
   todos,
-  headerAction,
+  onClearDone,
   onEdit,
   onDelete,
   expandedId,
@@ -237,7 +243,7 @@ function Column({
 }: {
   status: Status;
   todos: Todo[];
-  headerAction?: React.ReactNode;
+  onClearDone?: () => void;
   onEdit: (todo: Todo) => void;
   onDelete: (id: string) => void;
   expandedId: string | null;
@@ -257,6 +263,11 @@ function Column({
     activeId !== null && !todos.some((t) => t.id === activeId);
   const showDropHint =
     isOver || (overCardInThisColumn && draggingFromOtherColumn);
+  const itemIds = useMemo(() => todos.map((t) => t.id), [todos]);
+  const handleQuickAdd = useCallback(
+    (text: string) => onQuickAdd(status, text),
+    [onQuickAdd, status]
+  );
 
   return (
     <section className="glass-panel flex w-[78vw] max-w-[300px] shrink-0 snap-center flex-col rounded-3xl p-3.5 sm:w-auto sm:max-w-none sm:flex-1 lg:h-full lg:min-h-0">
@@ -266,7 +277,15 @@ function Column({
           {column.label}
         </h2>
         <div className="ml-auto flex items-center gap-2">
-          {headerAction}
+          {status === "done" && todos.length > 0 && onClearDone && (
+            <button
+              type="button"
+              onClick={onClearDone}
+              className="min-h-7 rounded-full px-2.5 py-0.5 text-[11px] font-medium text-rose-700 transition-colors hover:bg-rose-500/15 dark:text-rose-200 dark:hover:bg-rose-500/25"
+            >
+              Bersihkan
+            </button>
+          )}
           <span className="rounded-full bg-slate-900/8 px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-slate-700 dark:bg-white/14 dark:text-white">
             {todos.length}
           </span>
@@ -279,7 +298,7 @@ function Column({
         }`}
       >
         <SortableContext
-          items={todos.map((t) => t.id)}
+          items={itemIds}
           strategy={verticalListSortingStrategy}
         >
           {todos.map((todo) => (
@@ -296,10 +315,10 @@ function Column({
             />
           ))}
         </SortableContext>
-        <QuickAdd onAdd={(text) => onQuickAdd(status, text)} />
+        <QuickAdd onAdd={handleQuickAdd} />
         {todos.length === 0 && (
           <div className="flex flex-1 items-center justify-center px-4 py-6">
-            <p className="text-center text-xs text-slate-500 dark:text-slate-300">
+            <p className="text-center text-xs font-medium text-slate-700 dark:text-slate-300">
               Tarik kartu ke sini
             </p>
           </div>
@@ -351,7 +370,10 @@ export default memo(function KanbanBoard({
   }, []);
 
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(TouchSensor, {
+      activationConstraint: { delay: 180, tolerance: 6 },
+    }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
     })
@@ -424,17 +446,7 @@ export default memo(function KanbanBoard({
             key={status}
             status={status}
             todos={byStatus[status]}
-            headerAction={
-              status === "done" && byStatus.done.length > 0 && onClearDone ? (
-                <button
-                  type="button"
-                  onClick={onClearDone}
-                  className="rounded-full px-2 py-0.5 text-[11px] font-medium text-rose-700 transition-colors hover:bg-rose-500/15 dark:text-rose-200 dark:hover:bg-rose-500/25"
-                >
-                  Bersihkan
-                </button>
-              ) : undefined
-            }
+            onClearDone={status === "done" ? onClearDone : undefined}
             onEdit={onEdit}
             onDelete={onDelete}
             expandedId={expandedId}

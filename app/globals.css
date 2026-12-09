@@ -7,8 +7,9 @@
   --in-oklab: ;
   --background: #cfe2f5;
   --foreground: #0b1324;
-  --muted-foreground: #3b4b63;
+  --muted-foreground: #334155;
   --accent-sky: #0284c7;
+  --focus-ring: rgb(2 132 199 / 0.85);
   --scrollbar-thumb: rgb(15 23 42 / 0.24);
   --scrollbar-track: transparent;
 }
@@ -19,6 +20,7 @@
   --foreground: #f8fafc;
   --muted-foreground: #cbd5e1;
   --accent-sky: #38bdf8;
+  --focus-ring: rgb(56 189 248 / 0.85);
   --scrollbar-thumb: rgb(255 255 255 / 0.24);
   --scrollbar-track: transparent;
 }
@@ -38,6 +40,21 @@
 
 html {
   accent-color: var(--accent-sky);
+}
+
+::selection {
+  background-color: rgb(2 132 199 / 0.22);
+  color: inherit;
+}
+
+.dark ::selection {
+  background-color: rgb(56 189 248 / 0.30);
+  color: #ffffff;
+}
+
+:where(button, a, [role="button"], [role="combobox"], [role="option"], input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 body {
